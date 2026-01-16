@@ -1,0 +1,225 @@
+.canvas-editor-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas-editor {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  background: #ffffff;
+  transition: background 0.3s ease;
+}
+
+.canvas-editor[data-cursor-mode="select"] {
+  cursor: default;
+}
+
+.canvas-editor[data-cursor-mode="move"] {
+  cursor: move;
+}
+
+.canvas-editor[data-cursor-mode="edit"] {
+  cursor: default;
+}
+
+.canvas-editor[data-cursor-mode="create"] {
+  cursor: crosshair;
+}
+
+.canvas-controls {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.canvas-controls button {
+  padding: 8px 16px;
+  border: none;
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.canvas-controls button:hover {
+  background: #ecf0f1;
+}
+
+.canvas-controls button.active {
+  background: #3498db;
+  color: white;
+}
+
+.cursor-mode-selector {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  background: white;
+  padding: 0.75rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 20;
+}
+
+.cursor-mode-selector button {
+  padding: 0.75rem;
+  border: none;
+  background: #f5f5f5;
+  color: #333;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  position: relative;
+}
+
+.cursor-mode-selector button svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.cursor-mode-selector button:hover {
+  background: #e8e8e8;
+  transform: translateY(-2px);
+}
+
+.cursor-mode-selector button.active {
+  background: #5DADE2;
+  color: white;
+  box-shadow: 0 2px 8px rgba(93, 173, 226, 0.4);
+}
+
+.snap-toggle {
+  margin-left: 0.5rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid #ddd;
+}
+
+.snap-toggle button {
+  background: #f5f5f5;
+}
+
+.snap-toggle button.active {
+  background: #5DADE2;
+  color: white;
+}
+
+.snap-toggle button:hover {
+  background: #3498DB;
+}
+
+.tools-panel {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 100;
+  background: white;
+  padding: 0.75rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  min-width: 200px;
+}
+
+.tools-panel button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e0e0e0;
+  background: #f8f9fa;
+  color: #495057;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  min-width: 100%;
+  font-size: 0.875rem;
+  font-weight: 500;
+  position: relative;
+}
+
+.tools-panel button:hover {
+  background: #e9ecef;
+  border-color: #5DADE2;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(93, 173, 226, 0.2);
+}
+
+.tools-panel button.active {
+  background: #5DADE2;
+  color: white;
+  border-color: #3498DB;
+  box-shadow: 0 2px 8px rgba(93, 173, 226, 0.4);
+}
+
+.tools-panel button.active svg {
+  color: white;
+}
+
+.tools-panel button svg {
+  width: 20px;
+  height: 20px;
+  color: #495057;
+  transition: color 0.2s;
+}
+
+.tools-panel button.active svg {
+  color: white;
+}
+
+.tools-panel button span {
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pan-hint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  z-index: 200;
+  pointer-events: none;
+  animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}

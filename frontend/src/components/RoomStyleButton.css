@@ -1,0 +1,31 @@
+.room-style-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #3B82F6;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+  padding: 0;
+  color: #3B82F6;
+  z-index: 1000;
+}
+
+.room-style-button:hover {
+  background: #3B82F6;
+  color: #ffffff;
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.room-style-button:active {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.room-style-button svg {
+  display: block;
+}

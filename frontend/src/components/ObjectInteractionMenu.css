@@ -1,0 +1,37 @@
+.object-interaction-menu {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.interaction-button {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #5DADE2;
+  background: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  pointer-events: all;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.interaction-button:hover {
+  background: #5DADE2;
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 4px 12px rgba(93, 173, 226, 0.4);
+}
+
+.interaction-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.interaction-button:hover .interaction-icon {
+  filter: brightness(0) invert(1);
+}

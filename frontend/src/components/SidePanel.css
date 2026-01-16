@@ -1,0 +1,349 @@
+.side-panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 320px;
+  height: 100vh;
+  background: white;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(0);
+  transition: transform 0.3s ease;
+}
+
+.side-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.side-panel-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #2c3e50;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #7f8c8d;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.close-btn:hover {
+  background: #ecf0f1;
+  color: #2c3e50;
+}
+
+.side-panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: #555;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.help-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  color: #666;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  cursor: help;
+  font-weight: bold;
+}
+
+.unit {
+  margin-left: 0.5rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.dimension-options {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.dimension-option {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+  transition: all 0.2s;
+}
+
+.dimension-option:hover {
+  border-color: #3498db;
+}
+
+.dimension-option.active {
+  border-color: #27ae60;
+  background: #e8f5e9;
+}
+
+.option-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.option-dot.blue {
+  background: #2196F3;
+}
+
+.option-dot.magenta {
+  background: #E91E63;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.form-group input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.side-panel-footer {
+  padding: 1rem;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-save,
+.btn-delete {
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.btn-save {
+  background: #3498db;
+  color: white;
+}
+
+.btn-save:hover {
+  background: #2980b9;
+}
+
+.btn-delete {
+  background: #e74c3c;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #c0392b;
+}
+
+/* Панель редактирования стены снизу */
+.wall-edit-panel {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  padding: 6px 10px;
+  border-radius: 12px 12px 0 0;
+  max-width: 90%;
+  width: auto;
+  overflow: hidden;
+}
+
+.wall-edit-panel .side-panel {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  box-shadow: none;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  height: auto;
+}
+
+.wall-edit-panel .side-panel-header {
+  display: none;
+}
+
+.wall-edit-panel .side-panel-content {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  align-items: center;
+  flex: 1;
+  padding: 0;
+  overflow: hidden;
+  flex-wrap: nowrap;
+}
+
+.wall-edit-panel .form-group {
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.wall-edit-panel .form-group label {
+  margin-bottom: 0;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  color: #555;
+  min-width: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.wall-edit-panel .form-group input {
+  width: 60px;
+  padding: 3px 5px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.wall-edit-panel .unit {
+  font-size: 0.7rem;
+  color: #666;
+  margin-left: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wall-edit-panel .side-panel-footer {
+  display: flex;
+  gap: 6px;
+  margin-top: 0;
+  padding: 0;
+  border-top: none;
+  flex-shrink: 0;
+}
+
+.wall-edit-panel .btn-save,
+.wall-edit-panel .btn-delete {
+  padding: 6px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #2c3e50;
+}
+
+.wall-edit-panel .btn-save svg,
+.wall-edit-panel .btn-delete svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  opacity: 1;
+}
+
+.wall-edit-panel .btn-save:hover {
+  background: #4CAF50;
+  color: white;
+  border-color: #4CAF50;
+}
+
+.wall-edit-panel .btn-save:hover svg {
+  color: white;
+}
+
+.wall-edit-panel .btn-delete:hover {
+  background: #f44336;
+  color: white;
+  border-color: #f44336;
+}
+
+.wall-edit-panel .btn-delete:hover svg {
+  color: white;
+}
+
+.wall-edit-panel .dimension-options {
+  margin-top: 0;
+  margin-left: 2px;
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.wall-edit-panel .dimension-option {
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+}
+
+.wall-edit-panel .option-dot {
+  width: 6px;
+  height: 6px;
+}
+
+.wall-edit-panel .help-icon {
+  width: 14px;
+  height: 14px;
+  font-size: 10px;
+}
